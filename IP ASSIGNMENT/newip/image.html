@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Media Page with Styling</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        /* Aligned image */
+        .image-center {
+            display: block;
+            margin: auto;
+            width: 300px;
+            border-radius: 10px;
+            border: 3px solid #555;
+        }
+
+        /* Media boxes */
+        .media-box {
+            margin-top: 20px;
+        }
+
+        audio, video {
+            width: 100%;
+            border: 2px solid #333;
+            border-radius: 8px;
+        }
+
+        a { text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Media Example Webpage</h1>
+
+    <!-- Clickable Center-Aligned Image -->
+    <a href="https://www.google.com" target="_blank">
+        <img src="C:\Users\synaj\Downloads\CATTY.jpg" alt="Sample Image" class="image-center">
+    </a>
+
+    <!-- Audio Section -->
+    <div class="media-box">
+        <h2>Audio Player</h2>
+        <audio controls>
+            <source src="C:\Users\synaj\Downloads\WhatsApp Ptt 2025-11-28 at 19.58.23.ogg" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <!-- Video Section -->
+    <div class="media-box">
+        <h2>Video Player</h2>
+        <video controls>
+            <source src="C:\Users\synaj\Downloads\855282-hd_1280_720_25fps (1).mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+</div>
+
+</body>
+</html>

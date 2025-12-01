@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sidebar + Content Layout</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f7fa;
+      color: #111;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .layout {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 12px;
+      box-sizing: border-box;
+      height: calc(100vh - 64px); /* full height minus page padding */
+      overflow: auto;
+      position: sticky;
+      top: 16px; /* stays visible when scrolling */
+    }
+
+    .sidebar nav a {
+      display: block;
+      padding: 8px 6px;
+      text-decoration: none;
+      color: #333;
+      border-radius: 4px;
+    }
+
+    .sidebar nav a:hover {
+      background: #eef6ff;
+    }
+
+    /* Main content */
+    .content {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 14px;
+      box-sizing: border-box;
+    }
+
+    .content h1 { margin-top: 0; }
+
+    /* Small screens: sidebar becomes top bar */
+    @media (max-width: 800px) {
+      .layout {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        top: 0;
+        display: block;
+      }
+    }
+
+    /* Minor helpers */
+    .card {
+      background: #fafafa;
+      border: 1px solid #eee;
+      padding: 10px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="layout">
+
+      <!-- Sidebar -->
+      <aside class="sidebar" aria-label="Main sidebar">
+        <h3>Menu</h3>
+        <nav>
+          <a href="#overview">Overview</a>
+          <a href="#modules">Modules</a>
+          <a href="#assignments">Assignments</a>
+          <a href="#resources">Resources</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <hr style="margin:10px 0;">
+
+        <div class="card">
+          <strong>Quick Links</strong>
+          <p style="margin:6px 0 0 0; font-size:14px; color:#555;">Links to important pages and documents.</p>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <main class="content" id="main-content">
+        <h1 id="overview">Page Title / Content Area</h1>
+        <p>This is the main content section. The sidebar to the left is sticky on wider screens and will remain visible while you scroll. On small screens the sidebar stacks above the content and becomes a top bar.</p>
+
+        <section id="modules" class="card">
+          <h2>Modules</h2>
+          <p>Module 1 - Introduction</p>
+          <p>Module 2 - Basics</p>
+        </section>
+
+        <section id="assignments" class="card">
+          <h2>Assignments</h2>
+          <p>Assignment list and details go here.</p>
+        </section>
+
+        <section id="resources" class="card">
+          <h2>Resources</h2>
+          <ul>
+            <li>Lecture notes</li>
+            <li>Sample code</li>
+            <li>Reading list</li>
+          </ul>
+        </section>
+
+        <section id="contact" class="card">
+          <h2>Contact</h2>
+          <p>Instructor: synashah20@gmail.com</p>
+        </section>
+      </main>
+
+    </div>
+  </div>
+
+</body>
+</html>

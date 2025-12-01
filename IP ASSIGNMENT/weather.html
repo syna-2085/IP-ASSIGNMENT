@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f6f8;
+      margin: 0;
+      padding: 20px;
+      color: #1f2937;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    h1 { text-align: center; margin: 0 0 8px 0; font-size: 22px; }
+
+    /* Grid: main temp card + metric cards */
+    .weather-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr; /* main large + three small */
+      gap: 12px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 14px;
+      box-sizing: border-box;
+    }
+
+    /* Large temperature card */
+    .temp-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .temp-value {
+      font-size: 48px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .temp-location {
+      font-size: 16px;
+      color: #4b5563;
+      margin: 0;
+    }
+    .temp-desc { color:#6b7280; margin-top:6px; }
+
+    /* Metric cards (humidity, wind, forecast) */
+    .metric-title { font-weight:700; margin:0 0 8px 0; font-size:14px; }
+    .metric-value { font-size:20px; font-weight:600; margin:0; color:#111827; }
+
+    /* Responsive: collapse to two columns on medium screens, single column on small */
+    @media (max-width: 900px) {
+      .weather-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .weather-grid {
+        grid-template-columns: 1fr;
+      }
+      .temp-value { font-size: 40px; }
+    }
+
+    /* small helper styles */
+    .small-muted { font-size:13px; color:#6b7280; margin-top:8px; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Static Weather Dashboard</h1>
+
+    <div class="weather-grid" role="region" aria-label="Weather dashboard">
+
+      <!-- Large temperature card -->
+      <div class="card temp-card" aria-live="polite">
+        <div class="temp-location">Mumbai, IN • Mon, 09:00</div>
+        <div class="temp-value" aria-label="Temperature">28°C</div>
+        <div class="temp-desc">Mostly sunny. Feels like 30°C.</div>
+        <div class="small-muted">Sunrise: 6:20 AM · Sunset: 6:05 PM</div>
+      </div>
+
+      <!-- Metric 1: Humidity -->
+      <div class="card">
+        <div class="metric-title">Humidity</div>
+        <div class="metric-value">62%</div>
+        <div class="small-muted">Comfortable range</div>
+      </div>
+
+      <!-- Metric 2: Wind -->
+      <div class="card">
+        <div class="metric-title">Wind</div>
+        <div class="metric-value">14 km/h</div>
+        <div class="small-muted">NW · Gusts 20 km/h</div>
+      </div>
+
+      <!-- Metric 3: Forecast (short) -->
+      <div class="card">
+        <div class="metric-title">Forecast</div>
+        <div class="metric-value">Clear</div>
+        <div class="small-muted">Tonight: 24°C · Tomorrow: 29°C / 24°C</div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

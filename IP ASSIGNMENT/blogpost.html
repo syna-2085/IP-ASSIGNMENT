@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blog Post Page</title>
+  <style>
+    /* Basic reset */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f5f7fa;
+      color: #111827;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr; /* content + sidebar */
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Article area (comfortable line length) */
+    .article {
+      background: #ffffff;
+      padding: 20px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+    }
+    .article .title {
+      margin: 0 0 8px 0;
+      font-size: 28px; /* typographic scale */
+      line-height: 1.15;
+    }
+    .meta {
+      color: #6b7280;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    /* Hero image */
+    .hero-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #e6eef9;
+      margin-bottom: 16px;
+    }
+
+    /* Article content width control for better readability */
+    .article-content {
+      max-width: 700px; /* keep line-length comfortable */
+      font-size: 16px;
+      color: #111827;
+    }
+    .article-content h2 {
+      font-size: 20px;
+      margin-top: 20px;
+    }
+    .article-content p {
+      margin: 12px 0;
+    }
+    .article-content blockquote {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #f1f5f9;
+      border-left: 4px solid #93c5fd;
+      color: #0f172a;
+      border-radius: 4px;
+    }
+    .article-content img {
+      width: 100%;
+      border-radius: 6px;
+      margin: 12px 0;
+      border: 1px solid #e6eef9;
+    }
+
+    /* Sidebar: related posts */
+    .sidebar {
+      background: #ffffff;
+      padding: 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      height: fit-content;
+    }
+    .sidebar h3 {
+      margin-top: 0;
+    }
+    .related-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .related-thumb {
+      width: 80px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid #eceff4;
+      flex-shrink: 0;
+    }
+    .related-info a {
+      color: #111827;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .related-info small {
+      display: block;
+      color: #6b7280;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    /* Footer / tags */
+    .tags {
+      margin-top: 18px;
+    }
+    .tags span {
+      display:inline-block;
+      background:#eef2ff;
+      color:#3730a3;
+      padding:6px 8px;
+      border-radius:999px;
+      font-size:13px;
+      margin-right:6px;
+      margin-bottom:6px;
+    }
+
+    /* Responsive: stack sidebar below content on small screens */
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      .sidebar { order: 2; }
+      .article { order: 1; }
+    }
+
+    /* Small tweaks for very small screens */
+    @media (max-width: 420px) {
+      .article .title { font-size: 22px; }
+      .article-content { font-size: 15px; max-width: 100%; }
+      .related-thumb { width: 64px; height: 48px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Article -->
+    <article class="article" aria-labelledby="post-title">
+      <h1 id="post-title" class="title">How to Build a Simple Web Project — A Beginner's Guide</h1>
+
+      <div class="meta">By <strong>Student Name</strong> • 28 November 2025 • 6 min read</div>
+
+      <!-- Hero image -->
+      <img class="hero-img" src="C:\Users\synaj\Downloads\CAT6.jpg" alt="Hero image for the article">
+
+      <div class="article-content">
+        <p>
+          Building your first web project can feel overwhelming, but with the right steps you can make a simple, clean website quickly.
+          This article walks through the basic structure, tools and good practices for beginners.
+        </p>
+
+        <h2>Start with a clear plan</h2>
+        <p>
+          Before writing code, decide what pages you need (Home, About, Contact, etc.), what content goes where, and sketch a simple layout.
+          Planning saves time and prevents rewrites later.
+        </p>
+
+        <h2>HTML structure and semantic tags</h2>
+        <p>
+          Use semantic elements like <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code> and <code>&lt;footer&gt;</code>.
+          These tags make your content more accessible and easier to style.
+        </p>
+
+        <blockquote>
+          Tip: Keep paragraphs short (3–5 lines) for easier reading on all devices.
+        </blockquote>
+
+        <h2>Add simple CSS</h2>
+        <p>
+          Start with readable fonts, comfortable line-height and a max-width for your article text (around 600–700px) so lines don't get too long.
+          Avoid heavy animations at first — focus on clarity and responsiveness.
+        </p>
+
+        <img src="C:\Users\synaj\Downloads\CAT5.jpg" alt="Example screenshot">
+
+        <h2>Organize files and test</h2>
+        <p>
+          Keep your project files organized (index.html, styles.css, images/). Test on both desktop and mobile using your browser's responsive tools.
+        </p>
+
+        <h2>Publish & iterate</h2>
+        <p>
+          When you finish, upload to GitHub Pages, Netlify, or any simple host. Gather feedback and improve incrementally — small, consistent updates are better than trying to perfect everything at once.
+        </p>
+
+        <div class="tags" aria-label="Tags">
+          <span>HTML</span><span>CSS</span><span>Beginner</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Sidebar: Related posts -->
+    <aside class="sidebar" aria-labelledby="related-title">
+      <h3 id="related-title">Related Posts</h3>
+
+      <div class="related-item">
+        <img class="related-thumb" src="C:\Users\synaj\Downloads\CAT4.jpg" alt="Thumb 1">
+        <div class="related-info">
+          <a href="#">Setting up your first project</a>
+          <small>Nov 15, 2025 • 3 min read</small>
+        </div>
+      </div>
+
+      <div class="related-item">
+        <img class="related-thumb" src="C:\Users\synaj\Downloads\CAT3.jpg" alt="Thumb 2">
+        <div class="related-info">
+          <a href="#">Basic CSS layouts</a>
+          <small>Oct 30, 2025 • 4 min read</small>
+        </div>
+      </div>
+
+      <div class="related-item">
+        <img class="related-thumb" src="C:\Users\synaj\Downloads\CAT2.jpg" alt="Thumb 3">
+        <div class="related-info">
+          <a href="#">Responsive design tips</a>
+          <small>Sep 20, 2025 • 5 min read</small>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+
+</body>
+</html>

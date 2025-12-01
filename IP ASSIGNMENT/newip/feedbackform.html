@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 40px;
+        }
+
+        .form-container {
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #777;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background: #4CAF50;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background: #45a049;
+        }
+
+        .rating-group {
+            margin-bottom: 15px;
+        }
+    </style>
+
+    <script>
+        function validateForm() {
+            const form = document.forms["fbForm"];
+            const name = form["name"].value;
+            const email = form["email"].value;
+            const rating = form["rating"].value;
+            const feedback = form["feedback"].value;
+
+            if (name === "" || email === "" || rating === "" || feedback === "") {
+                alert("Please fill all the fields before submitting!");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="form-container">
+
+        <h1>Feedback Form</h1>
+
+        <form name="fbForm" onsubmit="return validateForm()">
+
+            <!-- Name -->
+            <label>Name:</label>
+            <input type="text" name="name">
+
+            <!-- Email -->
+            <label>Email:</label>
+            <input type="email" name="email">
+
+            <!-- Rating -->
+            <label>Rating (1–5):</label>
+            <div class="rating-group">
+                <input type="radio" name="rating" value="1"> 1
+                <input type="radio" name="rating" value="2"> 2
+                <input type="radio" name="rating" value="3"> 3
+                <input type="radio" name="rating" value="4"> 4
+                <input type="radio" name="rating" value="5"> 5
+            </div>
+
+            <!-- Feedback -->
+            <label>Feedback:</label>
+            <textarea name="feedback" rows="4"></textarea>
+
+            <!-- Submit -->
+            <input type="submit" value="Submit Feedback">
+
+        </form>
+
+    </div>
+
+</body>
+</html>
+
